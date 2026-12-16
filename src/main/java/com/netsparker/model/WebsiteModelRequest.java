@@ -63,8 +63,7 @@ public class WebsiteModelRequest extends ScanRequestBase {
 			websiteModel.setName((String) websiteModelJson.get("Name"));
 			websiteModel.setUrl((String) websiteModelJson.get("Url"));
 
-			JSONArray websiteProfileModelJsonArr =
-					(JSONArray) websiteModelJson.get("WebsiteProfiles");
+			JSONArray websiteProfileModelJsonArr = (JSONArray) websiteModelJson.get("WebsiteProfiles");
 
 			ArrayList<WebsiteProfileModel> profiles = new ArrayList<>();
 

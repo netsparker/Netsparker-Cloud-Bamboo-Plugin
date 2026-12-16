@@ -4,7 +4,7 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.netsparker</groupId>
     <artifactId>netsparkercloud-bamboo-plugin</artifactId>
-    <version>1.8.0</version>
+    <version>2.0.0</version>
     <organization>
         <name>Netsparker</name>
         <url>https://www.netsparker.com/</url>
@@ -13,16 +13,15 @@
     <description>Initiates Netsparker Enterprise scan.</description>
     <packaging>atlassian-plugin</packaging>
     <properties>
-        <bamboo.version>8.0.2</bamboo.version>
-        <bamboo.data.version>${bamboo.version}</bamboo.data.version>
-        <amps.version>8.0.2</amps.version>
+        <bamboo.version>10.2.3</bamboo.version>
+         <bamboo.data.version>10.2.3</bamboo.data.version>
+        <amps.version>9.1.4</amps.version>
+        <atlassian.spring.scanner.version>5.0.2</atlassian.spring.scanner.version>
         <plugin.testrunner.version>2.0.1</plugin.testrunner.version>
-        <atlassian.spring.scanner.version>2.2.0</atlassian.spring.scanner.version>
-        <!-- This key is used to keep the consistency between the key in atlassian-plugin.xml and the key to generate bundle. -->
         <atlassian.plugin.key>${project.groupId}.${project.artifactId}</atlassian.plugin.key>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.source>1.8</maven.compiler.source>
-        <maven.compiler.target>1.8</maven.compiler.target>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
     </properties>
     <scm>
         <connection>scm:git:https://github.com/netsparker/Netsparker-Cloud-Bamboo-Plugin</connection>
@@ -34,7 +33,7 @@
         <dependency>
             <groupId>com.atlassian.bamboo</groupId>
             <artifactId>atlassian-bamboo-web</artifactId>
-            <version>6.8.1</version>
+            <version>10.2.3</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
@@ -53,7 +52,7 @@
         <dependency>
             <groupId>junit</groupId>
             <artifactId>junit</artifactId>
-            <version>4.13.1</version>
+            <version>4.13.2</version>
             <scope>test</scope>
         </dependency>
         <dependency>
@@ -76,26 +75,25 @@
             <groupId>commons-collections</groupId>
             <artifactId>commons-collections</artifactId>
             <version>3.2.2</version>
+             <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>commons-validator</groupId>
             <artifactId>commons-validator</artifactId>
             <version>1.6</version>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.httpcomponents</groupId>
-            <artifactId>httpclient</artifactId>
-            <version>4.5.13</version>
+             <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>com.google.code.gson</groupId>
             <artifactId>gson</artifactId>
             <version>2.8.9</version>
+            <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.json</groupId>
             <artifactId>json</artifactId>
             <version>20261213</version>
+              <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.mockito</groupId>
@@ -134,18 +132,20 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
+
+    <repositories>
+        <repository>
+            <id>tmatesoft-repo</id>
+            <url>https://maven.tmatesoft.com/content/repositories/releases/</url>
+        </repository>
+</repositories>
     <pluginRepositories>
+     
+
         <pluginRepository>
-            <id>atlassian-plugin-sdk</id>
-            <url>file:\\D:\atlassian-plugin-sdk-8.2.7</url>
-            <releases>
-                <enabled>true</enabled>
-                <checksumPolicy>warn</checksumPolicy>
-            </releases>
-            <snapshots>
-                <enabled>false</enabled>
-            </snapshots>
-        </pluginRepository>
+        <id>tmatesoft-repo</id>
+        <url>https://maven.tmatesoft.com/content/repositories/releases/</url>
+    </pluginRepository>
     </pluginRepositories>
     <build>
         <resources>
@@ -155,16 +155,28 @@
             </resource>
         </resources>
         <plugins>
-            <plugin>
+             <plugin>
                 <groupId>com.atlassian.maven.plugins</groupId>
                 <artifactId>bamboo-maven-plugin</artifactId>
                 <version>${amps.version}</version>
                 <extensions>true</extensions>
                 <configuration>
                     <productVersion>${bamboo.version}</productVersion>
-                    <!-- remove quick load in prod -->
+                    <productDataVersion>${bamboo.data.version}</productDataVersion>
                     <enableQuickReload>false</enableQuickReload>
+
+                    <banningExcludes>
+                        <exclude>commons-io:commons-io</exclude>
+                        <exclude>com.google.guava:guava</exclude>
+                    </banningExcludes>
+
+                    <!-- See here for an explanation of default instructions: -->
+                    <!-- https://developer.atlassian.com/docs/advanced-topics/configuration-of-instructions-in-atlassian-plugins -->
                     <instructions>
+                        <Atlassian-Plugin-Key>${atlassian.plugin.key}</Atlassian-Plugin-Key>
+                        <Bundle-SymbolicName>${atlassian.plugin.key}</Bundle-SymbolicName>
+                        
+                        <!-- Ensure plugin is spring powered -->
                         <Spring-Context>*</Spring-Context>
                     </instructions>
                 </configuration>

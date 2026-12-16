@@ -38,9 +38,7 @@ public abstract class ScanRequestBase {
     }
 
     protected HttpClient getHttpClient() {
-        return HttpClientBuilder
-                .create()
-                .build();
+        return HttpClientBuilder.create().build();
     }
 
     protected String getAuthHeader() {

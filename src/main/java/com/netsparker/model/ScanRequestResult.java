@@ -38,8 +38,7 @@ public class ScanRequestResult extends ScanRequestBase {
 		data = "";
 	}
 
-	public ScanRequestResult(HttpResponse response, String apiURL, String apiToken)
-			throws MalformedURLException {
+	public ScanRequestResult(HttpResponse response, String apiURL, String apiToken) throws MalformedURLException {
 		super(apiURL, apiToken);
 		httpStatusCode = response.getStatusLine().getStatusCode();
 		isError = httpStatusCode != 201;
@@ -66,8 +65,7 @@ public class ScanRequestResult extends ScanRequestBase {
 		setScanReportEndpoint();
 	}
 
-	public ScanRequestResult(String apiURL, String apiToken, String scanTaskID)
-			throws MalformedURLException {
+	public ScanRequestResult(String apiURL, String apiToken, String scanTaskID) throws MalformedURLException {
 		super(apiURL, apiToken);
 
 		this.scanTaskID = scanTaskID;
@@ -105,7 +103,8 @@ public class ScanRequestResult extends ScanRequestBase {
 	}
 
 	public ScanReport getReport() {
-		// if report is not generated and requested yet, request it from Netparker Cloud server.
+		// if report is not generated and requested yet, request it from Netparker Cloud
+		// server.
 		if (canAskForReportFromNCCloud()) {
 			final ScanReport reportFromNcCloud = getReportFromNcCloud();
 			previousRequestTime = new Date();
@@ -145,10 +144,8 @@ public class ScanRequestResult extends ScanRequestBase {
 
 				reportFromApi = new ScanReport(response, scanReportEndpoint);
 			} catch (IOException ex) {
-				String reportRequestErrorMessage =
-						"Report result is not readable::: " + ex.toString();
-				reportFromApi = new ScanReport(false, "", true, reportRequestErrorMessage,
-						scanReportEndpoint);
+				String reportRequestErrorMessage = "Report result is not readable::: " + ex.toString();
+				reportFromApi = new ScanReport(false, "", true, reportRequestErrorMessage, scanReportEndpoint);
 			}
 		} else {
 			reportFromApi = new ScanReport(true, errorMessage, false, "", scanReportEndpoint);

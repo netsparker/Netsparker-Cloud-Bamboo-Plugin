@@ -28,9 +28,8 @@ public class ScanRequest extends ScanRequestBase {
 	public final URI testUri;
 	private final String json = "application/json";
 
-	public ScanRequest(String apiURL, String apiToken, String scanType, String websiteId,
-			String profileId, VCSCommit vcsCommit)
-			throws MalformedURLException, NullPointerException, URISyntaxException {
+	public ScanRequest(String apiURL, String apiToken, String scanType, String websiteId, String profileId,
+			VCSCommit vcsCommit) throws MalformedURLException, NullPointerException, URISyntaxException {
 		super(apiURL, apiToken);
 		this.scanType = ScanType.valueOf(scanType);
 		this.websiteId = websiteId;
@@ -68,23 +67,22 @@ public class ScanRequest extends ScanRequestBase {
 
 	private void setScanParams(List<NameValuePair> params) {
 		switch (scanType) {
-			case Incremental:
-				params.add(new BasicNameValuePair("WebsiteId", websiteId));
-				params.add(new BasicNameValuePair("ProfileId", profileId));
-				params.add(new BasicNameValuePair("ScanType", "Incremental"));
-				break;
-			case FullWithPrimaryProfile:
-				params.add(new BasicNameValuePair("WebsiteId", websiteId));
-				params.add(new BasicNameValuePair("ScanType", "FullWithPrimaryProfile"));
-				break;
-			case FullWithSelectedProfile:
-				params.add(new BasicNameValuePair("WebsiteId", websiteId));
-				params.add(new BasicNameValuePair("ProfileId", profileId));
-				params.add(new BasicNameValuePair("ScanType", "FullWithSelectedProfile"));
-				break;
-			default:
-				break;
+		case Incremental:
+			params.add(new BasicNameValuePair("WebsiteId", websiteId));
+			params.add(new BasicNameValuePair("ProfileId", profileId));
+			params.add(new BasicNameValuePair("ScanType", "Incremental"));
+			break;
+		case FullWithPrimaryProfile:
+			params.add(new BasicNameValuePair("WebsiteId", websiteId));
+			params.add(new BasicNameValuePair("ScanType", "FullWithPrimaryProfile"));
+			break;
+		case FullWithSelectedProfile:
+			params.add(new BasicNameValuePair("WebsiteId", websiteId));
+			params.add(new BasicNameValuePair("ProfileId", profileId));
+			params.add(new BasicNameValuePair("ScanType", "FullWithSelectedProfile"));
+			break;
+		default:
+			break;
 		}
 	}
 }
-

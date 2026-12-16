@@ -70,8 +70,7 @@
         <result name="error" type="freemarker">/templates/task/NetsparkerCloudReport.ftl</result>
       </action>
     </package>
-  </xwork>
-  <component-import name="Storage Location Service" key="storage-location-service" interface="com.atlassian.bamboo.storage.StorageLocationService" />
+  </xwork>   
 
   <!-- add rest resources  -->
   <!-- http://bambooserverUrl/rest/netsparkerBambooApi/1.0/ -->

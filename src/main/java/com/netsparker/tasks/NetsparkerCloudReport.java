@@ -1,9 +1,13 @@
 package com.netsparker.tasks;
 
+import com.atlassian.annotations.security.AnonymousSiteAccess;
 import com.atlassian.bamboo.build.PlanResultsAction;
 import com.netsparker.model.ScanReport;
 import org.apache.log4j.Logger;
 
+
+
+@AnonymousSiteAccess 
 public class NetsparkerCloudReport extends PlanResultsAction {
 
     String buildNumber;
@@ -18,10 +22,8 @@ public class NetsparkerCloudReport extends PlanResultsAction {
     public String execute() throws Exception {
         String result = super.execute();
         try {
-            final NetsparkerCloudScanHelper netsparkerCloudScanHelper =
-                    new NetsparkerCloudScanHelper();
-            final String scanTaskID =
-                    netsparkerCloudScanHelper.GetScanTaskID(getBuildKey(), getBuildNumberString());
+            final NetsparkerCloudScanHelper netsparkerCloudScanHelper = new NetsparkerCloudScanHelper();
+            final String scanTaskID = netsparkerCloudScanHelper.GetScanTaskID(getBuildKey(), getBuildNumberString());
             this.scanTaskID = scanTaskID;
             final ScanReport scanReport = netsparkerCloudScanHelper.GetScanReport(scanTaskID);
             isReportGenerated = String.valueOf(scanReport.isReportGenerated());
@@ -36,8 +38,6 @@ public class NetsparkerCloudReport extends PlanResultsAction {
 
         return result;
     }
-
-    // these getters called from ui like ${IsReportGenerated}
 
     public String getScanTaskID() {
         return scanTaskID;

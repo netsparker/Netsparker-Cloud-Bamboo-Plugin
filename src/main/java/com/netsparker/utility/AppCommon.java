@@ -13,16 +13,14 @@ import java.net.URL;
 import java.net.URLEncoder;
 import java.util.*;
 
-
 public class AppCommon {
 	public static List<String> getNames(Class<? extends Enum<?>> e) {
-		String[] enumNames =
-				Arrays.toString(e.getEnumConstants()).replaceAll("^.|.$", "").split(", ");
+		String[] enumNames = Arrays.toString(e.getEnumConstants()).replaceAll("^.|.$", "").split(", ");
 		return Arrays.asList(enumNames);
 	}
 
 	public static boolean IsUrlValid(String url) {
-		String[] schemes = {"http", "https"}; // DEFAULT schemes = "http", "https", "ftp"
+		String[] schemes = { "http", "https" }; // DEFAULT schemes = "http", "https", "ftp"
 		UrlValidator urlValidator = new UrlValidator(schemes, UrlValidator.ALLOW_LOCAL_URLS);
 
 		if (urlValidator.isValid(url)) {
@@ -52,8 +50,7 @@ public class AppCommon {
 			// throws IllegalArgumentException if it's not valid
 			UUID.fromString(
 					// fixes the guid if it doesn't contain hypens
-					guid.replaceFirst(
-							"(\\p{XDigit}{8})(\\p{XDigit}{4})(\\p{XDigit}{4})(\\p{XDigit}{4})(\\p{XDigit}+)",
+					guid.replaceFirst("(\\p{XDigit}{8})(\\p{XDigit}{4})(\\p{XDigit}{4})(\\p{XDigit}{4})(\\p{XDigit}+)",
 							"$1-$2-$3-$4-$5"));
 			return true;
 		} catch (IllegalArgumentException exception) {
@@ -70,11 +67,11 @@ public class AppCommon {
 	}
 
 	public static String parseResponseToString(HttpResponse response) throws IOException {
-		return IOUtils.toString(response.getEntity().getContent());
+		return IOUtils.toString(response.getEntity().getContent(), "UTF-8");
 	}
 
 	public static boolean isUrlValid(String url) {
-		String[] schemes = {"http", "https"}; // DEFAULT schemes = "http", "https", "ftp"
+		String[] schemes = { "http", "https" }; // DEFAULT schemes = "http", "https", "ftp"
 		UrlValidator urlValidator = new UrlValidator(schemes, UrlValidator.ALLOW_LOCAL_URLS);
 
 		if (urlValidator.isValid(url)) {
