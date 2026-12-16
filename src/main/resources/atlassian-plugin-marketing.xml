@@ -2,7 +2,7 @@
 <atlassian-plugin-marketing>
     <logo image="images/plugin-logo.png"/>
     <compatibility>
-        <product name="bamboo"  min="6.0" max="6.4"/>
+        <product name="bamboo"  min="9.0" max="10.2"/>
       </compatibility>
     <highlights>
         <highlight image="images/marketing/api_settings.jpg" cropped="images/marketing/api_settings_cropped.jpg"/>

@@ -25,7 +25,8 @@ public class NetsparkerCloudScanHelper {
 
 	public ScanReport GetScanReport(String scanTaskID) throws IOException, URISyntaxException {
 
-		ScanRequestResult scanRequestResult = new ScanRequestResult(configManager.getApiUrl(), configManager.getApiToken(), scanTaskID);
+		ScanRequestResult scanRequestResult = new ScanRequestResult(configManager.getApiUrl(),
+				configManager.getApiToken(), scanTaskID);
 
 		return scanRequestResult.getReport();
 	}

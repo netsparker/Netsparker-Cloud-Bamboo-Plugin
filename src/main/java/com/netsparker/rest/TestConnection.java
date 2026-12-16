@@ -16,11 +16,10 @@ import javax.ws.rs.Produces;
 public class TestConnection {
 
     @POST
-    @Produces({MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML})
-    @Consumes({MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON})
+    @Produces({ MediaType.APPLICATION_JSON, MediaType.APPLICATION_XML })
+    @Consumes({ MediaType.APPLICATION_XML, MediaType.APPLICATION_JSON })
     public Response postTestConnection(TestConnectionModel model) {
-        boolean isModelValid = AppCommon.IsUrlValid(model.getApiURL())
-                && !AppCommon.IsNullOrEmpty(model.getApiToken());
+        boolean isModelValid = AppCommon.IsUrlValid(model.getApiURL()) && !AppCommon.IsNullOrEmpty(model.getApiToken());
 
         if (!isModelValid) {
             return Response.status(Response.Status.BAD_REQUEST).build();
@@ -28,8 +27,8 @@ public class TestConnection {
 
         try {
 
-            final WebsiteModelRequest websiteModelRequest =
-                    new WebsiteModelRequest(model.getApiURL(), model.getApiToken());
+            final WebsiteModelRequest websiteModelRequest = new WebsiteModelRequest(model.getApiURL(),
+                    model.getApiToken());
 
             final HttpResponse response = websiteModelRequest.getPluginWebSiteModels();
 
@@ -37,8 +36,8 @@ public class TestConnection {
                 return Response.status(Response.Status.BAD_REQUEST).build();
             }
 
-            return Response.ok("{ \"netsparkerCloudStatusCode\":\""
-                    + response.getStatusLine().getStatusCode() + "\" }").build();
+            return Response.ok("{ \"netsparkerCloudStatusCode\":\"" + response.getStatusLine().getStatusCode() + "\" }")
+                    .build();
 
         } catch (Exception e) {
             return Response.status(Response.Status.INTERNAL_SERVER_ERROR).build();

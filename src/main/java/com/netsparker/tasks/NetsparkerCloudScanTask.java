@@ -1,5 +1,4 @@
 package com.netsparker.tasks;
-
 import com.netsparker.ConfigManager;
 import com.netsparker.model.ScanRequest;
 import com.netsparker.model.ScanRequestResult;
@@ -30,11 +29,10 @@ public class NetsparkerCloudScanTask implements TaskType {
     private AdministrationConfigurationAccessor administrationConfigurationAccessor;
 
     @Inject
-    public NetsparkerCloudScanTask(
-            @ComponentImport final AdministrationConfigurationAccessor administrationConfigurationAccessor) {
+    public NetsparkerCloudScanTask(@ComponentImport final AdministrationConfigurationAccessor administrationConfigurationAccessor) {
         this.administrationConfigurationAccessor = administrationConfigurationAccessor;
     }
-
+    
     public AdministrationConfiguration getAdministrationConfiguration() {
         return administrationConfigurationAccessor.getAdministrationConfiguration();
     }

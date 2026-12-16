@@ -1,3 +1,25 @@
+<#if hideErrorDiv?has_content>
+    <div class="aui-message aui-message-error">
+        <div class="error">
+            <div id="netsparkerCloudScanTypeError">
+                <#if netsparkerCloudScanTypeError?has_content>
+                    ${netsparkerCloudScanTypeError}
+                </#if>    
+            </div>   
+            <div id="netsparkerCloudWebsiteIDError">
+                <#if netsparkerCloudWebsiteIDError?has_content>
+                    ${netsparkerCloudWebsiteIDError}
+                </#if>    
+            </div>  
+            <div id="netsparkerCloudProfileIDError">
+                <#if netsparkerCloudProfileIDError?has_content>
+                    ${netsparkerCloudProfileIDError}
+                </#if>    
+            </div>  
+        </div>
+    </div>
+    <br>
+</#if>
 <div id="netsparkerCloudErrorMessage" class="aui-message aui-message-error" style="display: none ">
     <p class="title">
     ${netsparkerCloudErrorMessage!""}
@@ -31,21 +53,37 @@
         Performs full scan with provided profile settings.
     </div>
 </div>
-<div class="field-group" style="display: none">
-    <label for="netsparkerCloudWebsiteID">Website Deploy URL
-        <span class="aui-icon icon-required">(required)</span>
-    </label>
-    <input type="hidden" name="netsparkerCloudWebsiteID" id="netsparkerCloudWebsiteID"
-           value="${netsparkerCloudWebsiteID!""}">
-    <select id="netsparkerCloudWebsiteID_dummy">
-        <option value="">-- Please select a website URL --</option>
-    </select>
-    <span class="aui-icon icon-inline-help"><span>Help</span></span>
-    <div class="error">${netsparkerCloudWebsiteIDErrorError!""}</div>
-    <div class="field-help description hidden">
-        This address will be scanned.
+<#if netsparkerCloudHideWebsiteList?has_content>
+    <div class="field-group" style="display: none">
+        <label for="netsparkerCloudWebsiteID">Website ID
+            <span class="aui-icon icon-required">(required)</span>
+        </label>
+        <input type="text" name="netsparkerCloudWebsiteID" id="netsparkerCloudWebsiteID"
+            value="${netsparkerCloudWebsiteID!""}">
+        <span class="aui-icon icon-inline-help"><span>Help</span></span>
+        <div class="error">${netsparkerCloudWebsiteID!""}</div>
+        <div class="field-help description hidden">
+            Unique Id for your website on Netsparker Cloud, which will be scanned.<br>
+            Format should be like xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx.
+        </div>
     </div>
-</div>
+<#else>
+    <div class="field-group" style="display: none">
+        <label for="netsparkerCloudWebsiteID">Website Deploy URL
+            <span class="aui-icon icon-required">(required)</span>
+        </label>
+        <input type="hidden" name="netsparkerCloudWebsiteID" id="netsparkerCloudWebsiteID"
+            value="${netsparkerCloudWebsiteID!""}">
+        <select id="netsparkerCloudWebsiteID_dummy">
+            <option value="">-- Please select a website URL --</option>
+        </select>
+        <span class="aui-icon icon-inline-help"><span>Help</span></span>
+        <div class="error">${netsparkerCloudWebsiteIDErrorError!""}</div>
+        <div class="field-help description hidden">
+            This address will be scanned.
+        </div>
+    </div>
+</#if>
 <div class="field-group" style="display: none">
     <label for="netsparkerCloudProfileID">Profile Name
         <span class="aui-icon icon-required">(required)</span>
@@ -72,6 +110,12 @@
     var ncErrorMessageElement = ncErrorMessageContainer.find(".title");
     var ncScanParams = {};
     var ncInitialScanType, ncInitialWebsiteId, ncInitialProfileId;
+
+    <#if netsparkerCloudHideWebsiteList?has_content>
+        var hideWebsiteList = true;
+    <#else>
+        var hideWebsiteList = false;
+    </#if>
 
     //do noy use $ for Jquery instead use jQuery
     AJS.$(document).ready(function () {
@@ -108,6 +152,7 @@
         ncInitialProfileId = ncProfileIdInput.val();
 
         ncScanTypeInput.change(ncScanTypeChanged);
+        ncWebsiteIdInput.on("input", ncWebsiteIdChanged);
         ncWebsiteIdDummySelect.change(ncWebsiteIdChanged);
         ncProfileIdDummySelect.change(ncProfileIdChanged);
 
@@ -134,8 +179,14 @@
     function updateNcParamsAndUI() {
         ncScanParams.scanType = ncScanTypeInput.val();
 
-        ncWebsiteIdInput.val(ncWebsiteIdDummySelect.val());
-        ncScanParams.websiteId = ncWebsiteIdInput.val();
+        if(hideWebsiteList) {
+            ncScanParams.websiteId = ncWebsiteIdInput.val();
+        }
+        else {
+            ncWebsiteIdInput.val(ncWebsiteIdDummySelect.val());
+            ncScanParams.websiteId = ncWebsiteIdInput.val();
+        }
+
         if (!ncScanParams.websiteId) {
             ncProfileIdDummySelect.val("");
         }
@@ -176,16 +227,25 @@
                 ncScanTypeInput.val(ncInitialScanType);
                 ncScanTypeInput.change();
                 if (ncInitialWebsiteId) {
-                    if (ncWebsiteIdDummySelect.find("option[value='" + ncInitialWebsiteId + "']").length > 0) {
+                    if(hideWebsiteList) {
+                        ncWebsiteIdInput.val(ncInitialWebsiteId);
+                        ncWebsiteIdChanged();
+                        ncSelectInitialProfileValue();
+                    }
+                    else if (ncWebsiteIdDummySelect.find("option[value='" + ncInitialWebsiteId + "']").length > 0) {
                         ncWebsiteIdDummySelect.val(ncInitialWebsiteId);
                         ncWebsiteIdDummySelect.change();
-                        if (ncProfileIdDummySelect.find("option[value='" + ncInitialProfileId + "']").length > 0) {
-                            ncProfileIdDummySelect.val(ncInitialProfileId);
-                            ncProfileIdDummySelect.change();
-                        }
+                        ncSelectInitialProfileValue();
                     }
                 }
             }
+        }
+    }
+
+    function ncSelectInitialProfileValue() {
+        if (ncProfileIdDummySelect.find("option[value='" + ncInitialProfileId + "']").length > 0) {
+            ncProfileIdDummySelect.val(ncInitialProfileId);
+            ncProfileIdDummySelect.change();
         }
     }
 
@@ -205,7 +265,7 @@
         modelIndexes.websiteIndex = -1;
         modelIndexes.profileIndex = -1;
 
-        var websiteID = ncWebsiteIdDummySelect.val();
+        var websiteID = ncScanParams.websiteId;
         if (websiteID) {
             for (var i = 0; i < ncWebSiteModels.length; ++i) {
                 var websiteModel = ncWebSiteModels[i];
